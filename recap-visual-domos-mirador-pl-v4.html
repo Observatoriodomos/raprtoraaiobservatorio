@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Domos Mirador — cyfrowy system operacyjny. Stan projektu, kanały dystrybucji, automatyzacja, wartość rynkowa i roadmap.">
+<title>Domos Mirador — Cyfrowy system operacyjny · Podsumowanie projektu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf7f0;
+  --surface: #ffffff;
+  --surface-soft: #f4eedf;
+  --surface-warm: #ede5d0;
+  --surface-recessed: #f7f1e2;
+  --border: rgba(10, 31, 61, 0.08);
+  --border-strong: rgba(10, 31, 61, 0.18);
+  --ink: #0a1f3d;
+  --ink-soft: #2c3f5b;
+  --ink-mute: #6b7a92;
+  --ink-faint: #9aa5b8;
+  --gold: #c9a544;
+  --gold-deep: #8f6f1e;
+  --gold-soft: #f0e4c1;
+  --sage: #6f8763;
+  --sage-deep: #3f5236;
+  --sage-soft: #dde6d4;
+  --terracotta: #b56342;
+  --terracotta-deep: #6d3a23;
+  --terracotta-soft: #f3dfd2;
+  --crimson: #963d3d;
+  --crimson-deep: #5e2424;
+  --crimson-soft: #f1d6d6;
+  --shadow-sm: 0 1px 2px rgba(10, 31, 61, 0.04);
+  --shadow-md: 0 2px 8px rgba(10, 31, 61, 0.06), 0 1px 2px rgba(10, 31, 61, 0.04);
+  --shadow-lg: 0 8px 24px rgba(10, 31, 61, 0.08), 0 2px 6px rgba(10, 31, 61, 0.04);
+  --font-display: 'Instrument Serif', 'Hoefler Text', Georgia, serif;
+  --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a1424; --surface: #131e33; --surface-soft: #1a2640; --surface-warm: #1f2c47; --surface-recessed: #0f1828;
+    --border: rgba(244, 238, 223, 0.08); --border-strong: rgba(244, 238, 223, 0.18);
+    --ink: #f4eedf; --ink-soft: #d6cdb7; --ink-mute: #98a0b3; --ink-faint: #6b7488;
+    --gold: #d4b04f; --gold-deep: #f0e4c1; --gold-soft: #2a2418;
+    --sage: #94ab87; --sage-deep: #c2d2b8; --sage-soft: #1a2418;
+    --terracotta: #d18166; --terracotta-deep: #f3dfd2; --terracotta-soft: #2a1a13;
+    --crimson: #c46868; --crimson-deep: #f1d6d6; --crimson-soft: #2a1414;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body); background: var(--bg); color: var(--ink);
+  line-height: 1.65; font-size: 16px; font-weight: 400;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
+  background-image:
+    radial-gradient(ellipse 800px 600px at 15% 5%, rgba(201, 165, 68, 0.05), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 90% 90%, rgba(111, 135, 99, 0.04), transparent 65%);
+  background-attachment: fixed;
+}
+.skip-link { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.skip-link:focus { position: fixed; top: 16px; left: 16px; width: auto; height: auto; padding: 12px 18px; background: var(--ink); color: var(--bg); z-index: 1000; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; border-radius: 4px; }
+.shell { display: grid; grid-template-columns: 1fr min(960px, calc(100% - 320px)) 1fr; gap: 0; max-width: 1280px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+@media (max-width: 1100px) { .shell { grid-template-columns: 1fr; padding: 3rem 1.25rem 5rem; max-width: 760px; } }
+.main { grid-column: 2; min-width: 0; }
+@media (max-width: 1100px) { .main { grid-column: 1; } }
+.toc { grid-column: 3; padding-left: 32px; position: sticky; top: 4rem; align-self: start; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; max-height: calc(100vh - 8rem); overflow-y: auto; }
+@media (max-width: 1100px) { .toc { display: none; } }
+.toc-label { color: var(--ink-faint); margin-bottom: 14px; font-weight: 500; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.toc a { display: flex; align-items: baseline; gap: 10px; padding: 8px 10px 8px 14px; color: var(--ink-mute); text-decoration: none; border-left: 2px solid transparent; transition: color 0.15s, border-color 0.15s; line-height: 1.4; }
+.toc a:hover, .toc a:focus-visible { color: var(--ink); border-left-color: var(--gold); outline: none; }
+.toc a .toc-num { color: var(--gold-deep); font-weight: 500; min-width: 22px; }
+@media (prefers-color-scheme: dark) { .toc a .toc-num { color: var(--gold); } }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+
+.hero { padding: 1rem 0 3rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.hero .meta { display: flex; gap: 18px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 28px; flex-wrap: wrap; font-weight: 500; }
+.hero .meta span { display: inline-flex; align-items: center; gap: 8px; }
+.hero .meta .dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; display: inline-block; }
+.hero h1 { font-family: var(--font-display); font-size: clamp(52px, 8vw, 96px); font-weight: 400; line-height: 0.98; margin: 0 0 28px; letter-spacing: -0.025em; color: var(--ink); }
+.hero h1 em { font-style: italic; color: var(--gold-deep); }
+@media (prefers-color-scheme: dark) { .hero h1 em { color: var(--gold); } }
+.hero .lead { font-family: var(--font-display); font-size: clamp(20px, 2.6vw, 27px); line-height: 1.4; color: var(--ink-soft); max-width: 700px; margin: 0; font-style: italic; }
+
+.exec-summary { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 6px; padding: 32px 36px; margin-bottom: 5rem; box-shadow: var(--shadow-md); }
+.exec-summary .exec-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); font-weight: 500; margin-bottom: 14px; }
+@media (prefers-color-scheme: dark) { .exec-summary .exec-label { color: var(--gold); } }
+.exec-summary h2 { font-family: var(--font-display); font-size: clamp(24px, 3vw, 30px); font-weight: 400; line-height: 1.25; margin: 0 0 22px; letter-spacing: -0.01em; color: var(--ink); }
+.exec-summary .exec-points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; }
+.exec-summary .exec-points li { position: relative; padding-left: 26px; font-size: 14.5px; color: var(--ink-soft); line-height: 1.6; min-width: 0; overflow-wrap: break-word; }
+.exec-summary .exec-points li::before { content: attr(data-num); position: absolute; left: 0; top: 0; font-family: var(--font-mono); font-size: 10px; font-weight: 500; color: var(--gold-deep); letter-spacing: 0.1em; padding-top: 4px; }
+@media (prefers-color-scheme: dark) { .exec-summary .exec-points li::before { color: var(--gold); } }
+
+.divider { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 24px; margin: 0 0 32px; }
+.divider .d-num { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; color: var(--gold-deep); font-weight: 500; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { .divider .d-num { color: var(--gold); } }
+.divider .d-num::before { content: ''; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; display: inline-block; }
+.divider .d-rule { height: 1px; background: linear-gradient(to right, var(--border-strong) 0%, var(--border) 60%, transparent 100%); }
+
+section { margin-bottom: 5.5rem; scroll-margin-top: 2rem; }
+section h2 { font-family: var(--font-display); font-size: clamp(32px, 4.2vw, 46px); font-weight: 400; line-height: 1.08; margin: 0 0 12px; letter-spacing: -0.018em; color: var(--ink); max-width: 760px; }
+section .takeaway { font-size: 14.5px; color: var(--ink-mute); margin: 0 0 36px; max-width: 640px; line-height: 1.6; font-style: italic; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.kpi { background: var(--surface); padding: 26px 24px; display: flex; flex-direction: column; gap: 8px; }
+.kpi .k-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); font-weight: 500; }
+.kpi .k-value { font-family: var(--font-display); font-size: clamp(36px, 4vw, 46px); line-height: 1; font-weight: 400; color: var(--ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
+.kpi .k-note { font-size: 12.5px; color: var(--ink-mute); line-height: 1.45; }
+.kpi.accent .k-value { color: var(--gold-deep); }
+@media (prefers-color-scheme: dark) { .kpi.accent .k-value { color: var(--gold); } }
+
+.diagram-shell { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 28px 24px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.diagram-caption { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); text-align: center; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); font-weight: 500; }
+.mermaid { display: flex; justify-content: center; min-height: 380px; font-family: var(--font-body) !important; }
+.mermaid-fallback { display: none; padding: 24px; font-family: var(--font-mono); font-size: 13px; color: var(--ink-soft); text-align: center; line-height: 1.7; }
+.mermaid-fallback strong { color: var(--ink); font-weight: 500; }
+
+.pieces { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0; border-top: 1px solid var(--border); border-left: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.piece { padding: 26px 28px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.piece .p-head { display: flex; align-items: baseline; gap: 14px; }
+.piece .p-num { font-family: var(--font-mono); font-size: 11px; color: var(--gold-deep); letter-spacing: 0.12em; font-weight: 500; flex-shrink: 0; }
+@media (prefers-color-scheme: dark) { .piece .p-num { color: var(--gold); } }
+.piece .p-name { font-family: var(--font-display); font-size: 25px; line-height: 1.1; color: var(--ink); letter-spacing: -0.01em; }
+.piece .p-desc { font-size: 14.5px; color: var(--ink-soft); line-height: 1.6; margin: 0; overflow-wrap: break-word; }
+
+/* OTA distribution grid */
+.ota-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.ota { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+.ota .o-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.ota .o-name { font-family: var(--font-display); font-size: 22px; line-height: 1.1; color: var(--ink); letter-spacing: -0.01em; }
+.ota .o-status { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 3px 9px; border-radius: 3px; font-weight: 500; white-space: nowrap; }
+.ota .o-status.live { background: var(--sage-soft); color: var(--sage-deep); }
+.ota .o-status.partial { background: var(--gold-soft); color: var(--gold-deep); }
+.ota .o-status.planned { background: var(--surface-warm); color: var(--ink-mute); border: 1px solid var(--border-strong); }
+.ota .o-desc { font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; margin: 0; }
+.ota .o-via { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--ink-mute); border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; }
+
+/* Lifecycle timeline */
+.lifecycle { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 28px 32px; box-shadow: var(--shadow-sm); }
+.lifecycle-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0; position: relative; padding: 20px 0 28px; }
+.lifecycle-track::before { content: ''; position: absolute; top: 32px; left: 8%; right: 8%; height: 2px; background: linear-gradient(to right, var(--gold-soft), var(--gold), var(--gold-soft)); z-index: 0; }
+.life-stage { position: relative; z-index: 1; padding: 0 8px; text-align: center; }
+.life-stage .stage-dot { width: 24px; height: 24px; background: var(--surface); border: 2px solid var(--gold); border-radius: 50%; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 10px; font-weight: 500; color: var(--gold-deep); }
+@media (prefers-color-scheme: dark) { .life-stage .stage-dot { color: var(--gold); } }
+.life-stage .stage-name { font-family: var(--font-display); font-size: 17px; line-height: 1.15; color: var(--ink); margin-bottom: 6px; }
+.life-stage .stage-when { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 10px; }
+.life-stage .stage-action { font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; }
+
+.upsell-block { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+.upsell-block .ub-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); font-weight: 500; margin-bottom: 16px; }
+.upsell-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px 24px; list-style: none; padding: 0; margin: 0; }
+.upsell-list li { font-size: 14px; color: var(--ink-soft); line-height: 1.5; padding-left: 20px; position: relative; }
+.upsell-list li::before { content: '+'; position: absolute; left: 0; top: 0; font-family: var(--font-mono); color: var(--gold-deep); font-weight: 500; }
+@media (prefers-color-scheme: dark) { .upsell-list li::before { color: var(--gold); } }
+
+/* Reports grid */
+.reports { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.report { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 26px 28px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 16px; position: relative; }
+.report .r-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.report .r-name { font-family: var(--font-display); font-size: 24px; line-height: 1.1; color: var(--ink); letter-spacing: -0.01em; }
+.report .r-cadence { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-deep); font-weight: 500; }
+@media (prefers-color-scheme: dark) { .report .r-cadence { color: var(--gold); } }
+.report .r-when { font-family: var(--font-mono); font-size: 11px; color: var(--ink-mute); padding: 6px 10px; background: var(--surface-warm); border-radius: 3px; align-self: flex-start; }
+.report .r-includes { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.report .r-includes li { font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; padding-left: 18px; position: relative; }
+.report .r-includes li::before { content: '·'; position: absolute; left: 4px; color: var(--gold); font-weight: 700; font-size: 18px; line-height: 1; top: 0; }
+.report .r-via { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--ink-mute); border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; }
+
+.value { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.v-card { padding: 32px 28px; border-radius: 6px; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; }
+.v-card.market { background: var(--surface-warm); border: 1px solid var(--border); }
+.v-card.real { background: var(--sage-soft); border: 1px solid rgba(111, 135, 99, 0.3); box-shadow: var(--shadow-md); }
+.v-card .v-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 8px; font-weight: 500; }
+.v-card .v-amount { font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 38px); line-height: 1.05; color: var(--ink); font-weight: 400; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
+.v-card .v-amount small { font-family: var(--font-mono); font-size: 13px; color: var(--ink-mute); display: block; margin-top: 4px; letter-spacing: 0.04em; font-weight: 400; }
+.v-card .v-note { font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; margin: 0; }
+.v-card.real .v-amount { color: var(--sage-deep); }
+.v-card.real .v-amount small { color: var(--sage-deep); opacity: 0.75; }
+.v-card.real .v-saving { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(111, 135, 99, 0.35); font-family: var(--font-mono); font-size: 12px; color: var(--sage-deep); letter-spacing: 0.06em; font-weight: 500; }
+
+.status { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 14px; }
+.s-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 22px 24px; position: relative; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-sm); overflow: hidden; }
+.s-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--ink-faint); }
+.s-card.ok::before { background: var(--sage); }
+.s-card.progress::before { background: var(--gold); }
+.s-card.attention::before { background: var(--terracotta); }
+.s-card.blocked::before { background: var(--crimson); }
+.s-card .s-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); font-weight: 500; }
+.s-card .s-num { font-family: var(--font-display); font-size: 42px; line-height: 1; font-weight: 400; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+.s-card.ok .s-num { color: var(--sage-deep); }
+.s-card.progress .s-num { color: var(--gold-deep); }
+.s-card.attention .s-num { color: var(--terracotta-deep); }
+.s-card.blocked .s-num { color: var(--crimson-deep); }
+.s-card .s-note { font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+
+.fixes { display: flex; flex-direction: column; gap: 14px; }
+.fix { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 22px 26px; position: relative; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; box-shadow: var(--shadow-sm); overflow: hidden; }
+.fix::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.fix.critical::before { background: var(--crimson); }
+.fix.high::before { background: var(--terracotta); }
+.fix.medium::before { background: var(--gold); }
+.fix .f-rank { font-family: var(--font-display); font-size: 38px; line-height: 1; color: var(--ink-faint); font-weight: 400; font-style: italic; min-width: 44px; font-variant-numeric: tabular-nums lining-nums; }
+.fix .f-body { min-width: 0; }
+.fix .f-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 8px; }
+.fix .f-badge { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; font-weight: 500; }
+.fix.critical .f-badge { background: var(--crimson-soft); color: var(--crimson-deep); }
+.fix.high .f-badge { background: var(--terracotta-soft); color: var(--terracotta-deep); }
+.fix.medium .f-badge { background: var(--gold-soft); color: var(--gold-deep); }
+.fix .f-title { font-family: var(--font-display); font-size: 22px; line-height: 1.2; color: var(--ink); letter-spacing: -0.01em; }
+.fix .f-text { font-size: 14.5px; color: var(--ink-soft); line-height: 1.6; margin: 0; overflow-wrap: break-word; }
+
+.effort { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.e-card { background: var(--surface); padding: 28px 28px; display: flex; flex-direction: column; gap: 10px; }
+.e-card .e-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); font-weight: 500; }
+.e-card .e-value { font-family: var(--font-display); font-size: 38px; line-height: 1; color: var(--ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
+.e-card .e-note { font-size: 13px; color: var(--ink-mute); line-height: 1.5; }
+
+.conclusion { margin: 6rem 0 4rem; padding: 0; position: relative; }
+.conclusion .q-mark { font-family: var(--font-display); font-size: 160px; line-height: 0.75; color: var(--gold); position: absolute; top: -30px; left: -34px; opacity: 0.32; font-style: italic; z-index: 0; pointer-events: none; user-select: none; }
+.conclusion .q-body { position: relative; z-index: 1; padding: 24px 0 0 44px; }
+.conclusion p.q-main { font-family: var(--font-display); font-size: clamp(28px, 3.6vw, 40px); line-height: 1.28; color: var(--ink); letter-spacing: -0.018em; margin: 0 0 26px; font-style: italic; max-width: 860px; }
+.conclusion p.q-coda { font-family: var(--font-body); font-size: 16px; color: var(--ink-soft); line-height: 1.6; margin: 0; max-width: 680px; }
+.conclusion p.q-coda strong { color: var(--ink); font-weight: 500; }
+
+.footer { margin-top: 5rem; padding-top: 3rem; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+@media (max-width: 600px) { .footer { grid-template-columns: 1fr; } }
+.footer .f-brand { font-family: var(--font-display); font-size: 20px; color: var(--ink); line-height: 1.3; margin: 0 0 4px; }
+.footer .f-sub { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); font-weight: 500; }
+.footer .f-stamp { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-mute); display: flex; flex-direction: column; gap: 4px; text-align: right; }
+@media (max-width: 600px) { .footer .f-stamp { text-align: left; } }
+.footer .f-stamp .f-rule { color: var(--gold); font-size: 14px; letter-spacing: 0; }
+
+@media print {
+  body { background: white; color: black; font-size: 10.5pt; }
+  .toc, .skip-link, .mermaid-fallback { display: none !important; }
+  .shell { grid-template-columns: 1fr; padding: 0; max-width: none; }
+  .main { grid-column: 1; }
+  .hero, section, .conclusion, .exec-summary { page-break-inside: avoid; }
+  .hero h1 { font-size: 32pt; }
+  section h2 { font-size: 22pt; }
+  .kpi-grid, .effort, .pieces, .ota-grid, .reports, .status, .value, .fixes, .lifecycle, .exec-summary, .diagram-shell { box-shadow: none; }
+  a { color: inherit; text-decoration: none; }
+  section { margin-bottom: 24pt; }
+  .hero { padding-bottom: 18pt; margin-bottom: 18pt; }
+  .conclusion { margin: 24pt 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero, .exec-summary, section, .conclusion { animation: fadeUp 0.65s cubic-bezier(.2,.7,.2,1) both; }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Przejdź do treści</a>
+
+<div class="shell">
+
+  <aside class="toc" aria-label="Spis treści">
+    <div class="toc-label">Spis treści</div>
+    <ol>
+      <li><a href="#sec-summary"><span class="toc-num">00</span><span>Streszczenie</span></a></li>
+      <li><a href="#sec-kpi"><span class="toc-num">01</span><span>Liczby kluczowe</span></a></li>
+      <li><a href="#sec-arch"><span class="toc-num">02</span><span>Architektura</span></a></li>
+      <li><a href="#sec-pieces"><span class="toc-num">03</span><span>Elementy systemu</span></a></li>
+      <li><a href="#sec-ota"><span class="toc-num">04</span><span>Kanały dystrybucji</span></a></li>
+      <li><a href="#sec-lifecycle"><span class="toc-num">05</span><span>Komunikacja i upselling</span></a></li>
+      <li><a href="#sec-reports"><span class="toc-num">06</span><span>Raporty automatyczne</span></a></li>
+      <li><a href="#sec-value"><span class="toc-num">07</span><span>Wartość rynkowa</span></a></li>
+      <li><a href="#sec-status"><span class="toc-num">08</span><span>Stan projektu</span></a></li>
+      <li><a href="#sec-urgent"><span class="toc-num">09</span><span>Najpilniejsze</span></a></li>
+      <li><a href="#sec-effort"><span class="toc-num">10</span><span>Wysiłek i ROI</span></a></li>
+      <li><a href="#sec-final"><span class="toc-num">∞</span><span>Wnioski</span></a></li>
+    </ol>
+  </aside>
+
+  <main class="main" id="main">
+
+    <header class="hero">
+      <div class="meta">
+        <span><span class="dot"></span>Stan projektu</span>
+        <span>24 maja 2026</span>
+        <span>Observatorio Bosque Tropical · Costa Rica</span>
+      </div>
+      <h1>Domos Mirador<br><em>cyfrowy system operacyjny</em></h1>
+      <p class="lead">Valeria, Kommo, n8n, jedenaście integracji i pełne kanały dystrybucji. Co działa, co się automatyzuje, co przynosi pieniądze.</p>
+    </header>
+
+    <section class="exec-summary" id="sec-summary" aria-labelledby="exec-h2">
+      <div class="exec-label">Streszczenie dla zarządu · 30 sekund</div>
+      <h2 id="exec-h2">Generujemy wolumen i jesteśmy obecni na wszystkich liczących się kanałach. Brakuje nam tylko widoczności na konwersji — naprawialne w dwa tygodnie.</h2>
+      <ul class="exec-points">
+        <li data-num="01"><strong style="color: var(--ink); font-weight: 500;">Co działa.</strong> Sześć produkcyjnych workflow, 1 540 leadów w 60 dni, obsługa 24/7, dystrybucja na Booking, Airbnb, Expedia i Agoda przez Octorate.</li>
+        <li data-num="02"><strong style="color: var(--ink); font-weight: 500;">Co zawodzi.</strong> Zero leadów oznaczonych jako wygrane mimo 70 realnych rezerwacji. Strategiczna ślepota na konwersji, źródłach i utracie.</li>
+        <li data-num="03"><strong style="color: var(--ink); font-weight: 500;">Co dalej.</strong> Siedem krytycznych poprawek CRM, pełna automatyzacja upsellingu, raporty tygodniowe i miesięczne generowane same.</li>
+      </ul>
+    </section>
+
+    <section id="sec-kpi" aria-labelledby="kpi-h2">
+      <div class="divider"><div class="d-num">01 · Liczby kluczowe</div><div class="d-rule"></div></div>
+      <h2 id="kpi-h2">Sześć metryk, które definiują dziś projekt</h2>
+      <p class="takeaway">Wolumen i tempo są mocne. To, co się liczy w surowych liczbach.</p>
+      <div class="kpi-grid">
+        <div class="kpi accent"><div class="k-label">Przetworzone leady</div><div class="k-value">1 540</div><div class="k-note">w ostatnich 60 dniach</div></div>
+        <div class="kpi"><div class="k-label">Wiadomości</div><div class="k-value">~15,4 tys.</div><div class="k-note">obsłużonych przez Valerię</div></div>
+        <div class="kpi"><div class="k-label">Rezerwacje</div><div class="k-value">70</div><div class="k-note">potwierdzone przez Octorate</div></div>
+        <div class="kpi"><div class="k-label">Platformy</div><div class="k-value">11</div><div class="k-note">połączone i rozmawiające</div></div>
+        <div class="kpi"><div class="k-label">Obsługa</div><div class="k-value">24/7</div><div class="k-note">odpowiedź poniżej 60 sekund</div></div>
+        <div class="kpi accent"><div class="k-label">Aktywny pipeline</div><div class="k-value">₡14,4M</div><div class="k-note">≈ 27 tys. USD zidentyfikowane</div></div>
+      </div>
+    </section>
+
+    <section id="sec-arch" aria-labelledby="arch-h2">
+      <div class="divider"><div class="d-num">02 · Architektura</div><div class="d-rule"></div></div>
+      <h2 id="arch-h2">Jak wszystko jest połączone</h2>
+      <p class="takeaway">Kanały dystrybucji i kanały bezpośrednie wpadają do Valerii. Octorate trzyma kalendarz, Kommo trzyma relacje, Meta CAPI domyka pętlę pomiaru.</p>
+      <div class="diagram-shell" role="img" aria-label="Diagram architektury systemu: kanały dystrybucji i bezpośrednie spływają do Valerii AI, która przez n8n synchronizuje dane z Kommo CRM i Octorate, a Kommo raportuje konwersje do Meta CAPI.">
+        <div class="mermaid">
+flowchart TB
+    classDef channels fill:#f4eedf,stroke:#c9a544,stroke-width:1.5px,color:#0a1f3d
+    classDef brain fill:#dde6d4,stroke:#6f8763,stroke-width:1.5px,color:#0a1f3d
+    classDef automation fill:#f3dfd2,stroke:#b56342,stroke-width:1.5px,color:#0a1f3d
+    classDef storage fill:#f0e4c1,stroke:#8f6f1e,stroke-width:1.5px,color:#0a1f3d
+    classDef ota fill:#ffffff,stroke:#3f5236,stroke-width:1.2px,color:#0a1f3d
+    classDef external fill:#ffffff,stroke:#6b7a92,stroke-width:1px,color:#0a1f3d,stroke-dasharray:3 3
+
+    WA["WhatsApp"]:::channels
+    FB["Messenger"]:::channels
+    IG["Instagram"]:::channels
+    EM["Email"]:::channels
+    LA["Meta Lead Ads"]:::channels
+
+    BK["Booking.com"]:::ota
+    AB["Airbnb"]:::ota
+    EX["Expedia"]:::ota
+    AG["Agoda"]:::ota
+
+    VAL(("Valeria AI<br/>Concierge")):::brain
+
+    N8N["n8n Cloud<br/>6 workflow"]:::automation
+
+    KOM["Kommo CRM"]:::storage
+    OCT["Octorate<br/>Channel manager"]:::storage
+
+    CAPI["Meta CAPI"]:::external
+
+    WA --> VAL
+    FB --> VAL
+    IG --> VAL
+    EM --> VAL
+    LA --> VAL
+
+    BK --> OCT
+    AB --> OCT
+    EX --> OCT
+    AG --> OCT
+
+    VAL <--> N8N
+    N8N <--> KOM
+    N8N <--> OCT
+    KOM --> CAPI
+        </div>
+        <div class="mermaid-fallback" id="mermaid-fallback">
+          <strong>Kanały bezpośrednie</strong> (WhatsApp, Messenger, Instagram, Email, Meta Lead Ads) → <strong>Valeria AI</strong><br>
+          <strong>Kanały OTA</strong> (Booking, Airbnb, Expedia, Agoda) → <strong>Octorate</strong><br>
+          ↔ <strong>n8n</strong> (6 workflow) ↔ <strong>Kommo CRM</strong> → <strong>Meta CAPI</strong>
+        </div>
+        <div class="diagram-caption">Kanały · Mózg AI · Automatyzacja · Stan · Pomiar</div>
+      </div>
+    </section>
+
+    <section id="sec-pieces" aria-labelledby="pieces-h2">
+      <div class="divider"><div class="d-num">03 · Elementy systemu</div><div class="d-rule"></div></div>
+      <h2 id="pieces-h2">Sześć kawałków, które razem tworzą całość</h2>
+      <p class="takeaway">Każdy element zastępuje pracę, którą inaczej musiałyby wykonywać konkretne osoby.</p>
+      <div class="pieces">
+        <article class="piece"><div class="p-head"><span class="p-num">01</span><div class="p-name">Valeria AI</div></div><p class="p-desc">Wirtualny concierge obsługujący WhatsApp, Facebook, Instagram i email przez całą dobę. Wycenia, kwalifikuje, delikatnie domyka sprzedaż. Mózg oparty na Claude Sonnet 4.6.</p></article>
+        <article class="piece"><div class="p-head"><span class="p-num">02</span><div class="p-name">Kommo CRM</div></div><p class="p-desc">Trzy pipeline: Standard, VIP i B2B Eventy. Pięćdziesiąt niestandardowych pól z logiką biznesową, ponad pięćdziesiąt tagów, pełne śledzenie UTM dla każdej kampanii.</p></article>
+        <article class="piece"><div class="p-head"><span class="p-num">03</span><div class="p-name">n8n automatyzacja</div></div><p class="p-desc">Sześć produkcyjnych workflow ze 118 węzłami logiki. Niewidzialny klej między wszystkimi systemami — zastępuje pracę, którą inaczej trzeba by wykonywać ręcznie codziennie.</p></article>
+        <article class="piece"><div class="p-head"><span class="p-num">04</span><div class="p-name">Jedenaście integracji</div></div><p class="p-desc">WhatsApp Business, Meta Ads, Octorate, Facebook, Instagram, Google Ads, TikTok, Meta CAPI, Claude API. Wszystkie połączone i synchronizowane w czasie rzeczywistym.</p></article>
+        <article class="piece"><div class="p-head"><span class="p-num">05</span><div class="p-name">Email auto responder</div></div><p class="p-desc">Automatyczne odpowiedzi w tonie Valerii. Czterdzieści dwa leady już przetworzone bezpośrednio przez kanał email — z tym samym poziomem profesjonalizmu co WhatsApp.</p></article>
+        <article class="piece"><div class="p-head"><span class="p-num">06</span><div class="p-name">Wewnętrzny agent</div></div><p class="p-desc">Strategiczny asystent dla Włada. Audytuje rozmowy, generuje raporty, modyfikuje workflow w n8n, pisze treści. Drugi mózg dla decyzji operacyjnych.</p></article>
+      </div>
+    </section>
+
+    <!-- NEW: OTA distribution channels -->
+    <section id="sec-ota" aria-labelledby="ota-h2">
+      <div class="divider"><div class="d-num">04 · Kanały dystrybucji</div><div class="d-rule"></div></div>
+      <h2 id="ota-h2">Gdzie nas widać i skąd przychodzą rezerwacje</h2>
+      <p class="takeaway">Cztery OTA już zsynchronizowane przez Octorate. Dwa kanały widoczności i opinii w roadmapie — Google Maps i TripAdvisor.</p>
+      <div class="ota-grid">
+        <article class="ota">
+          <div class="o-head"><div class="o-name">Booking.com</div><span class="o-status live">aktywne</span></div>
+          <p class="o-desc">Synchronizacja kalendarza, cen i dostępności w czasie rzeczywistym. Rezerwacje wpadają automatycznie do Kommo.</p>
+          <div class="o-via">via Octorate</div>
+        </article>
+        <article class="ota">
+          <div class="o-head"><div class="o-name">Airbnb</div><span class="o-status live">aktywne</span></div>
+          <p class="o-desc">Pełna synchronizacja inwentarza. Dwukierunkowa wymiana dostępności i rezerwacji.</p>
+          <div class="o-via">via Octorate</div>
+        </article>
+        <article class="ota">
+          <div class="o-head"><div class="o-name">Expedia</div><span class="o-status live">aktywne</span></div>
+          <p class="o-desc">Dostępność i ceny zarządzane centralnie. Klient z Expedii trafia do tego samego pipeline w Kommo.</p>
+          <div class="o-via">via Octorate</div>
+        </article>
+        <article class="ota">
+          <div class="o-head"><div class="o-name">Agoda</div><span class="o-status live">aktywne</span></div>
+          <p class="o-desc">Pełna synchronizacja. Pokrycie rynku azjatyckiego bez dodatkowego nakładu pracy.</p>
+          <div class="o-via">via Octorate</div>
+        </article>
+        <article class="ota">
+          <div class="o-head"><div class="o-name">Google Maps / Business Profile</div><span class="o-status partial">częściowe</span></div>
+          <p class="o-desc">"Domos El Mirador Glamping Costa Rica" widoczny na mapach, w wyszukiwaniu i Maps. Recenzje gromadzą się — odpowiedzi nadal ręczne.</p>
+          <div class="o-via">listing aktywny · automatyzacja recenzji w roadmapie</div>
+        </article>
+        <article class="ota">
+          <div class="o-head"><div class="o-name">TripAdvisor</div><span class="o-status planned">planowane</span></div>
+          <p class="o-desc">Profil i recenzje. Plan: synchronizacja recenzji do CRM, automatyczne podziękowania i powiadomienia o negatywnych opiniach.</p>
+          <div class="o-via">listing + integracja recenzji w roadmapie</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- NEW: Lifecycle automation + upselling -->
+    <section id="sec-lifecycle" aria-labelledby="lifecycle-h2">
+      <div class="divider"><div class="d-num">05 · Komunikacja zautomatyzowana</div><div class="d-rule"></div></div>
+      <h2 id="lifecycle-h2">Pełen cykl życia gościa, bez ręcznej pracy</h2>
+      <p class="takeaway">Pięć momentów kontaktu z gościem. Każdy wyzwala automatyczną wiadomość plus inteligentny upselling dopasowany do okazji.</p>
+      <div class="lifecycle">
+        <div class="lifecycle-track">
+          <div class="life-stage">
+            <div class="stage-dot">01</div>
+            <div class="stage-name">Rezerwacja</div>
+            <div class="stage-when">T+0</div>
+            <div class="stage-action">Potwierdzenie, instrukcje, propozycja personalizacji pobytu.</div>
+          </div>
+          <div class="life-stage">
+            <div class="stage-dot">02</div>
+            <div class="stage-name">Pre-arrival</div>
+            <div class="stage-when">T−7 dni</div>
+            <div class="stage-action">Lokalizacja, co spakować, prośba o dane gości (Chekin).</div>
+          </div>
+          <div class="life-stage">
+            <div class="stage-dot">03</div>
+            <div class="stage-name">Check-in</div>
+            <div class="stage-when">T−1 dzień</div>
+            <div class="stage-action">Szczegóły przyjazdu, kod do bramy, oferta upgrade'ów.</div>
+          </div>
+          <div class="life-stage">
+            <div class="stage-dot">04</div>
+            <div class="stage-name">Podczas pobytu</div>
+            <div class="stage-when">dzień 1–2</div>
+            <div class="stage-action">Propozycje doświadczeń premium dopasowane do okazji.</div>
+          </div>
+          <div class="life-stage">
+            <div class="stage-dot">05</div>
+            <div class="stage-name">Post-stay</div>
+            <div class="stage-when">T+1 dzień</div>
+            <div class="stage-action">Podziękowanie, prośba o recenzję, zachęta do powrotu.</div>
+          </div>
+        </div>
+        <div class="upsell-block">
+          <div class="ub-label">Katalog upsellingu · automatycznie proponowany kontekstowo</div>
+          <ul class="upsell-list">
+            <li>Pakiet romantyczny (kwiaty, szampan, dekoracje łóżka)</li>
+            <li>Śniadanie premium w domku</li>
+            <li>Kolacja przy świecach z menu kuratorskim</li>
+            <li>Sesja masażu w jacuzzi</li>
+            <li>Wycieczka jaskinie / surfing / plaża</li>
+            <li>Profesjonalna sesja zdjęciowa</li>
+            <li>Late checkout / Early check-in</li>
+            <li>Upgrade do większego domku VIP</li>
+            <li>Yoga z instruktorem o wschodzie słońca</li>
+            <li>Transport z lotniska</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Automated reports -->
+    <section id="sec-reports" aria-labelledby="reports-h2">
+      <div class="divider"><div class="d-num">06 · Raporty automatyczne</div><div class="d-rule"></div></div>
+      <h2 id="reports-h2">Decyzje na podstawie danych, które przychodzą same</h2>
+      <p class="takeaway">Dwa raporty generowane automatycznie. Trafiają do Włada bez prośby, z konkretnymi rekomendacjami akcji.</p>
+      <div class="reports">
+        <article class="report">
+          <div class="r-head">
+            <div class="r-name">Raport tygodniowy</div>
+            <div class="r-cadence">7 dni</div>
+          </div>
+          <div class="r-when">Każdą niedzielę · 21:00 · email + WhatsApp</div>
+          <ul class="r-includes">
+            <li>Nowi leady tygodnia z podziałem na źródła</li>
+            <li>Tempo konwersji vs poprzedni tydzień</li>
+            <li>Top trzy kanały (wolumen i jakość)</li>
+            <li>Hot leady wymagające osobistej uwagi</li>
+            <li>Lista leadów martwych — czy domknąć jako utracone</li>
+            <li>Performance Valerii — nieobsłużone, eskalowane, czas odpowiedzi</li>
+            <li>Trzy rekomendowane akcje na nadchodzący tydzień</li>
+          </ul>
+          <div class="r-via">via n8n + agent wewnętrzny · automatyczne generowanie</div>
+        </article>
+        <article class="report">
+          <div class="r-head">
+            <div class="r-name">Raport miesięczny</div>
+            <div class="r-cadence">30 dni</div>
+          </div>
+          <div class="r-when">Pierwszego dnia miesiąca · 09:00 · email + PDF</div>
+          <ul class="r-includes">
+            <li>Przychód faktyczny vs poprzedni miesiąc i rok do roku</li>
+            <li>Conversion rate po kanałach (direct, Booking, Airbnb, Expedia, Agoda)</li>
+            <li>ROAS dla każdej aktywnej kampanii Meta i Google</li>
+            <li>Top dziesięć leadów straconych i powody</li>
+            <li>Performance upsellingu — co się sprzedaje, co się nie sprzedaje</li>
+            <li>Analiza recenzji (Google, TripAdvisor, Booking, Airbnb)</li>
+            <li>Trend wykresami z porównaniem 3 i 12 miesięcy</li>
+            <li>Pięć strategicznych rekomendacji na następny miesiąc</li>
+          </ul>
+          <div class="r-via">via n8n + Claude · automatyczne generowanie i wysyłka</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sec-value" aria-labelledby="value-h2">
+      <div class="divider"><div class="d-num">07 · Wartość rynkowa</div><div class="d-rule"></div></div>
+      <h2 id="value-h2">Ile to jest warte, ile naprawdę kosztuje</h2>
+      <p class="takeaway">Realistyczne stawki LATAM dla freelancera senior lub małej agencji. Liczby do obrony w każdej rozmowie z inwestorem.</p>
+      <div class="value">
+        <div class="v-card market"><div class="v-label">Setup · cena rynkowa</div><div class="v-amount">15 – 35 tys. USD</div><p class="v-note">Tyle zapłaciłaby firma za zbudowanie tego systemu przez agencję lub freelancera senior w warunkach LATAM.</p></div>
+        <div class="v-card market"><div class="v-label">Utrzymanie · cena rynkowa</div><div class="v-amount">500 – 1 500 USD<small>miesięcznie</small></div><p class="v-note">Cena za bieżące zarządzanie, optymalizację i utrzymanie systemu przez zewnętrznego dostawcę.</p></div>
+        <div class="v-card real"><div class="v-label">Realny koszt operacyjny</div><div class="v-amount">150 – 500 USD<small>miesięcznie</small></div><p class="v-note">Koszt licencji n8n, Kommo, Claude API i WhatsApp Business — wszystko czego potrzebuje system, żeby działać.</p><div class="v-saving">→ oszczędność: 350 – 1 000 USD miesięcznie</div></div>
+      </div>
+    </section>
+
+    <section id="sec-status" aria-labelledby="status-h2">
+      <div class="divider"><div class="d-num">08 · Stan projektu</div><div class="d-rule"></div></div>
+      <h2 id="status-h2">Co działa, co jest w toku, co wymaga uwagi</h2>
+      <p class="takeaway">Cztery koszyki, jeden rzut oka.</p>
+      <div class="status">
+        <div class="s-card ok"><div class="s-label">Działa</div><div class="s-num">10</div><div class="s-note">workflow + kanały OTA aktywne</div></div>
+        <div class="s-card progress"><div class="s-label">W toku</div><div class="s-num">5</div><div class="s-note">upselling, raporty auto, recenzje OTA</div></div>
+        <div class="s-card attention"><div class="s-label">Wymaga uwagi</div><div class="s-num">7</div><div class="s-note">krytyczne poprawki w CRM</div></div>
+        <div class="s-card blocked"><div class="s-label">Zablokowane</div><div class="s-num">1</div><div class="s-note">rotacja tokenu Kommo</div></div>
+      </div>
+    </section>
+
+    <section id="sec-urgent" aria-labelledby="urgent-h2">
+      <div class="divider"><div class="d-num">09 · Najpilniejsze · 14 dni</div><div class="d-rule"></div></div>
+      <h2 id="urgent-h2">Cztery rzeczy do zrobienia w pierwszej kolejności</h2>
+      <p class="takeaway">Uporządkowane według wpływu. Pierwsza pozycja jest najważniejsza i najtańsza w realizacji.</p>
+      <div class="fixes">
+        <article class="fix critical"><div class="f-rank">01</div><div class="f-body"><div class="f-row"><span class="f-badge">krytyczne</span><div class="f-title">Połączyć rezerwacje Octorate z Closed-WON w Kommo</div></div><p class="f-text">Dzisiaj jest zero wygranych leadów w systemie, ale siedemdziesiąt prawdziwych rezerwacji w Octorate. Bez tej poprawki nie zmierzymy realnej konwersji, realnego przychodu ani ROI z żadnego kanału.</p></div></article>
+        <article class="fix high"><div class="f-rank">02</div><div class="f-body"><div class="f-row"><span class="f-badge">wysoki</span><div class="f-title">Dokumentować powody utraty i atrybucję źródła</div></div><p class="f-text">241 utraconych leadów bez powodu. 70% leadów bez kanału źródłowego. Strategiczna ślepota — bez tych danych nie da się optymalizować ani marketingu, ani oferty.</p></div></article>
+        <article class="fix high"><div class="f-rank">03</div><div class="f-body"><div class="f-row"><span class="f-badge">wysoki</span><div class="f-title">Uruchomić raport tygodniowy w produkcji</div></div><p class="f-text">Konstrukcja istnieje, dane są — brakuje cron-a, prompt-a do Claude i email-a. Cztery godziny pracy, zysk: stałe monitorowanie biznesu bez wysiłku.</p></div></article>
+        <article class="fix medium"><div class="f-rank">04</div><div class="f-body"><div class="f-row"><span class="f-badge">średni</span><div class="f-title">Rotacja tokenu Kommo i anulowanie Composio</div></div><p class="f-text">Higiena bezpieczeństwa po naruszeniu danych Composio. Composio nie jest już potrzebne — skill /kommo łączy się bezpośrednio z API.</p></div></article>
+      </div>
+    </section>
+
+    <section id="sec-effort" aria-labelledby="effort-h2">
+      <div class="divider"><div class="d-num">10 · Wysiłek i ROI</div><div class="d-rule"></div></div>
+      <h2 id="effort-h2">Ile pracy stoi za tym, co dziś działa</h2>
+      <p class="takeaway">Trzy liczby. Po lewej — co już zostało zrobione. Po prawej — co dzieli nas od pełnego pomiaru.</p>
+      <div class="effort">
+        <div class="e-card"><div class="e-label">Godziny techniczne</div><div class="e-value">280 – 400 h</div><div class="e-note">strategiczna praca senior · architektura, integracje, iteracje</div></div>
+        <div class="e-card"><div class="e-label">Ekwiwalent ludzki</div><div class="e-value">~1 283 h</div><div class="e-note">8 osób na pełny etat przez miesiąc — tyle pracy zaoszczędziła Valeria</div></div>
+        <div class="e-card"><div class="e-label">Następna faza</div><div class="e-value">12 – 15 h</div><div class="e-note">siedem krytycznych poprawek · dwa tygodnie · transformacyjny wpływ</div></div>
+      </div>
+    </section>
+
+    <div class="conclusion" id="sec-final">
+      <span class="q-mark" aria-hidden="true">"</span>
+      <div class="q-body">
+        <p class="q-main">Nie konkurujemy ładniejszymi domami ani niższą ceną. Konkurujemy cyfrowym systemem operacyjnym, który pozwala obsługiwać klientów 24/7, sprzedawać na pięciu OTA jednocześnie, automatyzować upselling i podejmować decyzje oparte na realnych danych.</p>
+        <p class="q-coda">To jest podstawa <strong>„More than Glamping"</strong> — nie jako slogan, ale jako rzeczywistość operacyjna. To, co buduje przewagę konkurencyjną dziś i otwiera drogę do skalowania jutro.</p>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div>
+        <div class="f-brand">Domos Mirador</div>
+        <div class="f-sub">Observatorio Bosque Tropical · Costa Rica</div>
+      </div>
+      <div class="f-stamp">
+        <span>Podsumowanie projektu · v4</span>
+        <span class="f-rule">⸻</span>
+        <span>24 maja 2026</span>
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<script type="module">
+  try {
+    const mermaid = (await import('https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs')).default;
+    const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      themeVariables: {
+        fontFamily: "'IBM Plex Sans', sans-serif",
+        fontSize: '13px',
+        primaryColor: isDark ? '#1f2c47' : '#faf7f0',
+        primaryTextColor: isDark ? '#f4eedf' : '#0a1f3d',
+        primaryBorderColor: isDark ? '#d4b04f' : '#c9a544',
+        lineColor: isDark ? '#98a0b3' : '#6b7a92',
+        secondaryColor: isDark ? '#1a2418' : '#dde6d4',
+        tertiaryColor: isDark ? '#2a2418' : '#f0e4c1',
+        background: 'transparent',
+      },
+      flowchart: { curve: 'basis', htmlLabels: true, padding: 18 }
+    });
+  } catch (e) {
+    const fb = document.getElementById('mermaid-fallback');
+    const mr = document.querySelector('.mermaid');
+    if (fb && mr) { mr.style.display = 'none'; fb.style.display = 'block'; }
+  }
+</script>
+
+</body>
+</html>
